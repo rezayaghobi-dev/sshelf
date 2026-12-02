@@ -7,13 +7,13 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/ParsaImi/sshelf/internal/config"
-	"github.com/ParsaImi/sshelf/internal/git"
-	"github.com/ParsaImi/sshelf/internal/history"
-	"github.com/ParsaImi/sshelf/internal/model"
-	"github.com/ParsaImi/sshelf/internal/ssh"
-	"github.com/ParsaImi/sshelf/internal/ui"
-	"github.com/ParsaImi/sshelf/internal/ui/screens"
+	"github.com/rezayaghobi-dev/sshelf/internal/config"
+	"github.com/rezayaghobi-dev/sshelf/internal/git"
+	"github.com/rezayaghobi-dev/sshelf/internal/history"
+	"github.com/rezayaghobi-dev/sshelf/internal/model"
+	"github.com/rezayaghobi-dev/sshelf/internal/ssh"
+	"github.com/rezayaghobi-dev/sshelf/internal/ui"
+	"github.com/rezayaghobi-dev/sshelf/internal/ui/screens"
 )
 
 func main() {

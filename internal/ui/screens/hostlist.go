@@ -5,9 +5,9 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/ParsaImi/sshelf/internal/model"
-	"github.com/ParsaImi/sshelf/internal/ui/keys"
-	"github.com/ParsaImi/sshelf/internal/ui/styles"
+	"github.com/rezayaghobi-dev/sshelf/internal/model"
+	"github.com/rezayaghobi-dev/sshelf/internal/ui/keys"
+	"github.com/rezayaghobi-dev/sshelf/internal/ui/styles"
 )
 
 type HostSelectedMsg struct {

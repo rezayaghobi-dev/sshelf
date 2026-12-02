@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=SSHELF
+GenericName=SSH Connection Manager
+Comment=Connect to your saved SSH servers from the terminal
+Exec=sshelf
+TryExec=sshelf
+Icon=sshelf
+Terminal=true
+Categories=Network;
+Keywords=ssh;server;terminal;shell;mint;x11;

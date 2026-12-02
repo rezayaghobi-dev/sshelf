@@ -6,11 +6,11 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/ParsaImi/sshelf/internal/config"
-	"github.com/ParsaImi/sshelf/internal/git"
-	"github.com/ParsaImi/sshelf/internal/model"
-	"github.com/ParsaImi/sshelf/internal/ui/screens"
-	"github.com/ParsaImi/sshelf/internal/ui/styles"
+	"github.com/rezayaghobi-dev/sshelf/internal/config"
+	"github.com/rezayaghobi-dev/sshelf/internal/git"
+	"github.com/rezayaghobi-dev/sshelf/internal/model"
+	"github.com/rezayaghobi-dev/sshelf/internal/ui/screens"
+	"github.com/rezayaghobi-dev/sshelf/internal/ui/styles"
 )
 
 type screen int

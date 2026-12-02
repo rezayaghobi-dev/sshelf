@@ -7,8 +7,8 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/atotto/clipboard"
-	"github.com/ParsaImi/sshelf/internal/model"
+	"github.com/rezayaghobi-dev/sshelf/internal/clipboard"
+	"github.com/rezayaghobi-dev/sshelf/internal/model"
 )
 
 // Exec replaces the current process with an SSH session to the given host.
@@ -28,11 +28,14 @@ func Exec(h model.Host) error {
 		exec.Command("tmux", "rename-window", h.Name).Run()
 	}
 
-	// Copy password to clipboard so sudo prompts can be answered with paste.
-	// Silently skip if clipboard is unavailable (headless / no display).
+	// Copy password to the desktop clipboard so sudo prompts can be answered
+	// with a paste. On Mint this goes through xclip on X11; a missing tool is
+	// reported once instead of failing silently.
 	if h.Password != "" {
 		if err := clipboard.WriteAll(h.Password); err == nil {
 			fmt.Fprintf(os.Stderr, "\r\033[2m[sudo password copied to clipboard]\033[0m\n")
+		} else {
+			fmt.Fprintf(os.Stderr, "\r\033[2m[sudo password not copied: %v]\033[0m\n", err)
 		}
 	}
 
@@ -57,7 +60,7 @@ func buildArgs(h model.Host) ([]string, error) {
 
 	case model.AuthPass:
 		if _, err := exec.LookPath("sshpass"); err != nil {
-			return nil, fmt.Errorf("password auth requires sshpass (apt install sshpass)")
+			return nil, fmt.Errorf("password auth requires sshpass — install it with: sudo apt install sshpass")
 		}
 		return []string{
 			"sshpass", "-p", h.Password,

@@ -32,14 +32,14 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.22"
+          go-version: "1.24.2"
 
       - name: Build
         env:
           GOOS: ${{ matrix.goos }}
           GOARCH: ${{ matrix.goarch }}
         run: |
-          go build -ldflags "-s -w" -o sshelf-${{ matrix.suffix }} ./cmd/sshelf/
+          go build -trimpath -ldflags "-s -w" -o sshelf-${{ matrix.suffix }} ./cmd/sshelf/
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -47,8 +47,35 @@ jobs:
           name: sshelf-${{ matrix.suffix }}
           path: sshelf-${{ matrix.suffix }}
 
-  release:
+  # Package the Linux amd64 binary as a .deb for Linux Mint / Ubuntu.
+  deb:
     needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download linux-amd64 binary
+        uses: actions/download-artifact@v4
+        with:
+          name: sshelf-linux-amd64
+          path: build
+
+      - name: Build .deb
+        env:
+          VERSION: ${{ github.ref_name }}
+          ARCH: amd64
+          BIN_PATH: build/sshelf-linux-amd64
+        run: |
+          chmod +x "$BIN_PATH" packaging/deb.sh
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: sshelf-deb
+          path: dist/*.deb
+
+  release:
+    needs: [build, deb]
     runs-on: ubuntu-latest
     steps:
       - name: Download all artifacts
@@ -60,3 +87,4 @@ jobs:
           generate_release_notes: true
           files: |
             sshelf-*/sshelf-*
+            sshelf-deb/*.deb

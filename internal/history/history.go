@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/ParsaImi/sshelf/internal/config"
-	"github.com/ParsaImi/sshelf/internal/model"
+	"github.com/rezayaghobi-dev/sshelf/internal/config"
+	"github.com/rezayaghobi-dev/sshelf/internal/model"
 )
 
 type Entry struct {
